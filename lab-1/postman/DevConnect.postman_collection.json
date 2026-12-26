@@ -1,0 +1,140 @@
+{
+  "info": {
+    "name": "DevConnect API (Lab 01)",
+    "description": "Postman collection for DevConnect Developer & Project modules.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "developerId", "value": "1" },
+    { "key": "projectId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Developers",
+      "item": [
+        {
+          "name": "Create Developer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/developers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@devconnect.test\",\n  \"bio\": \"Analytical engine & backend engineer\",\n  \"skills\": [\"Java\", \"Spring Boot\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "List Developers",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/developers" }
+        },
+        {
+          "name": "Get Developer by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/developers/{{developerId}}" }
+        },
+        {
+          "name": "Replace Developer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/developers/{{developerId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@devconnect.test\",\n  \"bio\": \"Full-stack systems architect\",\n  \"skills\": [\"Java\", \"PostgreSQL\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Patch Developer (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/developers/{{developerId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Updated bio only\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Search Developers by Skill (mixed case)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/developers/search?skill=jAvA" }
+        },
+        {
+          "name": "Duplicate Email (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/developers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate Ada\",\n  \"email\": \"ADA@devconnect.test\",\n  \"bio\": \"Should conflict\",\n  \"skills\": [\"Java\"]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect API\",\n  \"description\": \"Spring Boot REST API for developers\",\n  \"skills\": [\"Spring Boot\", \"PostgreSQL\"],\n  \"ownerId\": {{developerId}}\n}"
+            }
+          }
+        },
+        {
+          "name": "List Projects",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/projects" }
+        },
+        {
+          "name": "Get Project by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/projects/{{projectId}}" }
+        },
+        {
+          "name": "Replace Project (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/projects/{{projectId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect API v2\",\n  \"description\": \"Updated full description\",\n  \"skills\": [\"Java\", \"Spring Boot\"],\n  \"ownerId\": {{developerId}}\n}"
+            }
+          }
+        },
+        {
+          "name": "Patch Project (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/projects/{{projectId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Patched description only\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Search Projects by Skill",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/projects/search?skill=spring boot" }
+        },
+        {
+          "name": "Get Projects by Owner",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/projects/by-owner/{{developerId}}" }
+        },
+        {
+          "name": "Unknown Owner (404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/projects/by-owner/9999" }
+        }
+      ]
+    }
+  ]
+}

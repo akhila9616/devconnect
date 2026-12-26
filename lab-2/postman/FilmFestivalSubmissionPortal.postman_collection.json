@@ -1,0 +1,209 @@
+{
+  "info": {
+    "name": "Film Festival Submission Portal API (Lab 02)",
+    "description": "Complete Postman collection covering FilmmakerProfile and FilmEntry modules, sample walkthrough (Mira Sen / Night Market), PUT/PATCH semantics, mixed-case tag search, and 400/404/409 error cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "profileId", "value": "1" },
+    { "key": "listingId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Filmmaker Profiles",
+      "item": [
+        {
+          "name": "Create Mira Sen (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/profiles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mira Sen\",\n  \"email\": \"mira@example.test\",\n  \"bio\": \"Independent documentary filmmaker\",\n  \"tags\": [\"documentary\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "List All Profiles (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/profiles" }
+        },
+        {
+          "name": "Get Profile by ID (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/profiles/{{profileId}}" }
+        },
+        {
+          "name": "Replace Profile via PUT (200)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/profiles/{{profileId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mira Sen\",\n  \"email\": \"mira@example.test\",\n  \"bio\": \"Independent documentary and essay filmmaker based in Kolkata\",\n  \"tags\": [\"documentary\", \"essay-film\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Patch Profile Bio Only (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/profiles/{{profileId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Updated bio via PATCH — name, email, and tags preserved\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Patch Profile Explicit Null Optional Bio (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/profiles/{{profileId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "Search Profiles by Tag Mixed Case (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/profiles/search?tag=DoCuMeNtArY" }
+        },
+        {
+          "name": "Search Profiles No Results (200 [])",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/profiles/search?tag=nonexistent" }
+        }
+      ]
+    },
+    {
+      "name": "2. Film Listings",
+      "item": [
+        {
+          "name": "Create Night Market (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/listings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Night Market\",\n  \"synopsis\": \"Short documentary about an evening market\",\n  \"tags\": [\"short-film\"],\n  \"ownerId\": {{profileId}}\n}"
+            }
+          }
+        },
+        {
+          "name": "List All Film Listings (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/listings" }
+        },
+        {
+          "name": "Get Listing by ID (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/listings/{{listingId}}" }
+        },
+        {
+          "name": "Replace Listing via PUT (200)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/listings/{{listingId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Night Market\",\n  \"synopsis\": \"An intimate portrait of vendors, neon lights, and late-night conversation in an evening market.\",\n  \"tags\": [\"short-film\", \"documentary\"],\n  \"ownerId\": {{profileId}}\n}"
+            }
+          }
+        },
+        {
+          "name": "Patch Listing Title Only (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/listings/{{listingId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Night Market (Festival Cut)\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Search Listings by Tag Mixed Case (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/listings/search?tag=Short-Film" }
+        },
+        {
+          "name": "Get Listings by Owner (200)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/listings/by-owner/{{profileId}}" }
+        },
+        {
+          "name": "Search Listings No Results (200 [])",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/listings/search?tag=western" }
+        }
+      ]
+    },
+    {
+      "name": "3. Error & Edge Cases",
+      "item": [
+        {
+          "name": "Duplicate Email (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/profiles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Another Mira\",\n  \"email\": \"MIRA@example.test\",\n  \"bio\": \"Should trigger 409 Conflict\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Invalid Email (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/profiles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Invalid User\",\n  \"email\": \"not-an-email\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Explicit Null Required Field on PATCH (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/profiles/{{profileId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "Missing Profile (404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/profiles/99999" }
+        },
+        {
+          "name": "Missing Listing (404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/listings/99999" }
+        },
+        {
+          "name": "Listings for Unknown Owner (404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/listings/by-owner/99999" }
+        },
+        {
+          "name": "Create Listing with Unknown Owner (404)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/listings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Orphan Film\",\n  \"synopsis\": \"Owner does not exist\",\n  \"tags\": [\"drama\"],\n  \"ownerId\": 99999\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

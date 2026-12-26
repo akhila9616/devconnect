@@ -1,0 +1,22 @@
+package devconnect.dto;
+
+import java.util.Set;
+
+public class DeveloperCreateRequest {
+    private String name;
+    private String email;
+    private String bio;
+    private Set<String> skills;
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getBio() { return bio; }
+    public void setBio(String bio) { this.bio = bio; }
+
+    public Set<String> getSkills() { return skills; }
+    public void setSkills(Set<String> skills) { this.skills = skills; }
+}
